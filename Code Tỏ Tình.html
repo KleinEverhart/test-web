@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đây Là Bí Mật</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css?family=Indie+Flower");
+        @import url("https://fonts.googleapis.com/css?family=Amatic+SC");
+
+        @font-face {
+            font-family: 'Merry';
+            src: url('./Font.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #fff;
+            color: rgb(245, 86, 234);
+            font-family: monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .text-container {
+            position: absolute;
+            animation: fadeIn 1s ease-out forwards, expand 4s infinite;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes expand {
+
+            0%,
+            70% {
+                transform: translate(-50%, -50%) scale(2);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(10);
+                opacity: 0;
+            }
+        }
+
+        .start-button {
+            position: relative;
+            top: 180px;
+            z-index: 10;
+            background-color: rgb(246, 150, 241);
+            color: #000;
+            font-size: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            right: 280px;
+            transition: all 0.3s ease;
+            animation: Button 5s forwards;
+            box-shadow: rgb(246, 150, 241);
+        }
+
+        .start-button:hover {
+            background-color: rgb(255, 0, 0);
+            backdrop-filter: blur(10px);
+        }
+
+        .hidden-virus {
+            display: none;
+        }
+
+        img {
+            position: absolute;
+            z-index: 9;
+            width: 600px;
+            height: auto;
+
+
+        }
+
+        .message {
+            font-size: 80px;
+            font-family: "Merry";
+            color: rgb(255, 0, 0);
+            position: relative;
+            z-index: 12;
+            bottom: 200px;
+            left: 60px;
+            animation: animation 2s ease-in-out infinite;
+            text-shadow: 2px 2px 10px rgb(244, 104, 127);
+            transition: opacity 1s, visibility 1s;
+        }
+
+        @keyframes animation {
+            20% {
+                text-shadow: 0 0 5px #fa8bef;
+                text-shadow: 0 0 10px #fa8bef;
+                text-shadow: 0 0 15px #fa8bef;
+            }
+
+            50% {
+                text-shadow: 0 0 10px #fa8bef;
+                text-shadow: 0 0 15px #fa8bef;
+                text-shadow: 0 0 30px #f655c8;
+            }
+
+            80% {
+                text-shadow: 0 0 5px #fa8bef;
+                text-shadow: 0 0 10px #fa8bef;
+                text-shadow: 0 0 20px #fa8bef;
+            }
+        }
+
+        @keyframes Button {
+            0% {
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            100% {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(5px, 5px);
+            }
+
+            50% {
+                transform: translate(-5px, -5px);
+            }
+
+            75% {
+                transform: translate(5px, -5px);
+            }
+        }
+
+        .img {
+            text-align: center;
+            justify-content: center;
+            animation: shake 0.3s ease infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="message">Thay Lời Muốn Nói</div>
+    <button class="start-button" onclick="starttotinh()">Ấn Vào đi</button>
+    <img class="img" src="totinh.jpg" />
+
+    <script>
+        const words = ["Anh Yêu Em❤"];
+
+        function createTextElement(text, x, y) {
+            const textElement = document.createElement("div");
+            textElement.textContent = text;
+            textElement.className = "text-container";
+            textElement.style.left = x + "px";
+            textElement.style.top = y + "px";
+            textElement.style.position = "absolute";
+            document.body.appendChild(textElement);
+
+            setTimeout(() => textElement.remove(), 2000);
+        }
+
+        function generateRandomPosition() {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            return { x, y };
+        }
+
+        function starttotinhEffect() {
+            setInterval(() => {
+                const { x, y } = generateRandomPosition();
+                const randomWord = words[Math.floor(Math.random() * words.length)];
+                createTextElement(randomWord, x, y);
+            }, 200);
+        }
+
+
+        function starttotinh() {
+            document.querySelector('.message').style.display = 'none';
+            document.querySelector('.start-button').style.display = 'none';
+            document.querySelector('img').style.display = 'none';
+
+            starttotinhEffect();
+        }
+    </script>
+</body>
+
+</html>
